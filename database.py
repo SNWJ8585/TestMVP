@@ -262,3 +262,69 @@ def get_anomalies(
   
   return long_stays, clusters
 
+
+def get_frame_range(db_path: str = DB_PATH):
+  """获取已记录的最小/最大 frame_id。"""
+  with get_conn(db_path) as conn:
+    cur = conn.cursor()
+    cur.execute(
+      """
+      SELECT MIN(frame_id), MAX(frame_id)
+      FROM raw_events
+      WHERE frame_id IS NOT NULL;
+      """
+    )
+    row = cur.fetchone()
+  if not row:
+    return None, None
+  return row[0], row[1]
+
+
+def get_snapshot_by_frame(frame_id: int, db_path: str = DB_PATH):
+  """按 frame_id 获取该帧的统计快照。"""
+  with get_conn(db_path) as conn:
+    cur = conn.cursor()
+    cur.execute(
+      """
+      SELECT COUNT(DISTINCT person_id)
+      FROM raw_events
+      WHERE frame_id = ?;
+      """,
+      (frame_id,),
+    )
+    total = cur.fetchone()[0] or 0
+
+    cur.execute(
+      """
+      SELECT roi_id, COUNT(DISTINCT person_id)
+      FROM raw_events
+      WHERE frame_id = ? AND roi_id IS NOT NULL
+      GROUP BY roi_id
+      ORDER BY roi_id;
+      """,
+      (frame_id,),
+    )
+    rows = cur.fetchall()
+
+  roi_counts = {r[0]: r[1] for r in rows}
+  return {"total_people": total, "roi_counts": roi_counts}
+
+
+def get_heatmap_by_frame_window(frame_id: int, window: int = 30, db_path: str = DB_PATH):
+  """获取 frame_id 附近窗口内的热力点。"""
+  start_id = max(frame_id - window, 0)
+  end_id = frame_id + window
+  with get_conn(db_path) as conn:
+    cur = conn.cursor()
+    cur.execute(
+      """
+      SELECT x, y, roi_id
+      FROM raw_events
+      WHERE frame_id >= ? AND frame_id <= ?
+      ORDER BY frame_id DESC
+      LIMIT 10000;
+      """,
+      (start_id, end_id),
+    )
+    rows = cur.fetchall()
+  return rows

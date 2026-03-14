@@ -17,6 +17,21 @@ class ROI:
 class ROIConfigManager:
   """使用 OpenCV 在视频第一帧上手动画框，保存到 config.json。"""
 
+  # 这一部分实现了 ROIConfigManager 类的初始化（构造方法 __init__），以及 OpenCV 鼠标回调部分的入口。
+  # 
+  # 1. __init__ 方法用于初始化一个 ROI 配置管理器实例，包含如下成员变量：
+  #    - config_path: 配置文件路径（默认为 config.json），用于保存或加载 ROI 信息。
+  #    - rois: 一个 ROI（感兴趣区域）对象的列表，用户每画一个区域就增加一项。
+  #    - _drawing: 标记当前是否正在绘制矩形（鼠标是否处于按下/移动状态）。
+  #    - _start_point/_end_point: 当前绘制矩形的起点和终点坐标。
+  #    - _current_frame: 用于缓存视频的当前帧（用作画布），不直接修改原始帧。
+  #    - _frame_for_draw: 带有所有 ROI 矩形预览的帧。
+  #    - _window_name: opencv 窗口的名称，方便后续统一显示。
+  #
+  # 2. _mouse_callback 方法为 OpenCV 的鼠标事件回调。作用是响应用户鼠标在视频画面上的点击和拖曳动作：
+  #    - 鼠标左键按下（cv2.EVENT_LBUTTONDOWN）时：表示用户开始画一个 ROI，记录起点，同时预览一个小矩形。
+  #    - 配合 _update_preview 方法，及时在画布上展示正在拖拽的矩形，提升交互体验。
+  #
   def __init__(self, config_path: str = "config.json") -> None:
     self.config_path = config_path
     self.rois: List[ROI] = []

@@ -1,73 +1,274 @@
-/* 深色美术馆艺术风格主题 */
+﻿@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap");
+
 :root {
-  --primary-color: #2c3e50;
-  --secondary-color: #34495e;
-  --accent-color: #e74c3c;
-  --text-color: #ecf0f1;
-  --bg-color: #1a1a1a;
-  --card-bg: #2d2d2d;
-  --border-color: #444;
+  --bg: #f5f5f5;
+  --panel: #ffffff;
+  --panel-alt: #f2f2f2;
+  --text: #111111;
+  --muted: #8a8a8a;
+  --accent: #111111;
+  --border: #ededed;
+  --radius: 16px;
+  --font-sans: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
 }
 
-/* 全局样式 */
 .stApp {
-  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-  color: var(--text-color);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
 }
 
-/* 侧边栏样式 */
+.block-container {
+  padding-top: 2.2rem;
+  padding-bottom: 3rem;
+}
+
+.doc-header {
+  max-width: 900px;
+  padding: 0.4rem 0 1.2rem 0;
+}
+
+.doc-title {
+  font-size: 52px;
+  line-height: 60px;
+  font-weight: 700;
+  color: #5e5e5e;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.section-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 1.2rem 0 1.6rem 0;
+}
+
 [data-testid="stSidebar"] {
-  background-color: var(--card-bg);
-  border-right: 2px solid var(--border-color);
+  background: #101010;
+  color: #ffffff;
+  border-right: 1px solid #1f1f1f;
 }
 
-/* 标题样式 */
-h1, h2, h3 {
-  color: var(--text-color);
-  font-weight: 300;
-  letter-spacing: 1px;
+[data-testid="stSidebar"] * {
+  color: #ffffff !important;
 }
 
-/* 指标卡片 */
+[data-testid="stSidebar"] input,
+[data-testid="stSidebar"] textarea,
+[data-testid="stSidebar"] .stSelectbox > div > div,
+[data-testid="stSidebar"] .stSlider > div > div {
+  background: #111111 !important;
+  border: 1px solid #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+/* 侧边栏按钮：白底黑字，悬停黑底白字（仅一层描边） */
+[data-testid="stSidebar"] .stButton > button {
+  position: relative !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+[data-testid="stSidebar"] .stButton > button span,
+[data-testid="stSidebar"] .stButton > button p,
+[data-testid="stSidebar"] .stButton > button div {
+  color: #111111 !important;
+}
+
+[data-testid="stSidebar"] .stButton > button::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 999px !important;
+  pointer-events: none !important;
+}
+
+[data-testid="stSidebar"] .stButton > button:hover {
+  background: #101010 !important;
+  color: #ffffff !important;
+}
+
+[data-testid="stSidebar"] .stButton > button:hover span,
+[data-testid="stSidebar"] .stButton > button:hover p,
+[data-testid="stSidebar"] .stButton > button:hover div {
+  color: #ffffff !important;
+}
+
+[data-testid="stSidebar"] .stButton > button:hover::after {
+  border-color: #ffffff !important;
+}
+
+[data-testid="stSidebar"] .stButton > button:focus,
+[data-testid="stSidebar"] .stButton > button:focus-visible,
+[data-testid="stSidebar"] .stButton > button:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+h1, h2, h3, h4 {
+  color: var(--text);
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 1.15rem;
+  line-height: 1.6rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.6rem;
+}
+
+.section-text {
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.section-icon svg {
+  display: block;
+}
+
+
+div[data-testid="stMetric"] {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+[data-testid="stMetricValue"],
+[data-testid="stMetricLabel"] {
+  text-align: left;
+}
+
 [data-testid="stMetricValue"] {
-  color: var(--accent-color);
-  font-size: 2rem;
-  font-weight: bold;
+  color: var(--text);
+  font-size: 1.8rem;
+  font-weight: 600;
 }
 
-/* 按钮样式 */
+.stContainer > div, .stExpander {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
 .stButton > button {
-  background-color: var(--secondary-color);
-  color: var(--text-color);
-  border: 1px solid var(--border-color);
-  border-radius: 5px;
-  transition: all 0.3s;
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.45rem 1.2rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
 }
 
 .stButton > button:hover {
-  background-color: var(--accent-color);
-  transform: translateY(-2px);
+  background: var(--panel-alt);
 }
 
-/* 滑块样式 */
+.stTextInput > div > div > input,
+.stTextArea textarea,
+.stSelectbox > div > div {
+  background-color: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
 .stSlider > div > div {
-  background-color: var(--card-bg);
+  background-color: #f0f0f0;
 }
 
-/* 文本输入框 */
-.stTextInput > div > div > input {
-  background-color: var(--card-bg);
-  color: var(--text-color);
-  border: 1px solid var(--border-color);
+/* 进度条颜色（只改颜色，不改宽度） */
+[data-testid="stProgress"] > div {
+  background-color: #e6e6e6 !important;
 }
 
-/* 警告和错误消息 */
+[data-testid="stProgress"] div[role="progressbar"] {
+  background-color: #111111 !important;
+}
+
 .stAlert {
-  background-color: var(--card-bg);
-  border-left: 4px solid var(--accent-color);
+  background: var(--panel-alt);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  color: var(--text);
 }
 
-/* 数据表格 */
-[data-testid="stDataFrame"] {
-  background-color: var(--card-bg);
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-block;
+  padding: 6px 12px;
+  background: #f1f1f1;
+  border: 1px solid #e3e3e3;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.pill-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #ffffff;
+  color: #111111 !important;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid #e6e6e6;
+}
+
+.pill-icon {
+  font-size: 10px;
+  line-height: 1;
+  color: #111111 !important;
+}
+
+.pill-active {
+  background: #d44333;
+  color: #ffffff !important;
+  border-color: #d44333;
+}
+
+.pill-active .pill-icon {
+  color: #ffffff !important;
+}
+
+.pill-muted {
+  background: #f1f1f1;
+  color: #111111 !important;
+  border: 1px solid #e3e3e3;
+}
+
+.js-plotly-plot .plotly {
+  background: transparent !important;
+}
+
+hr {
+  border-color: var(--border);
 }
